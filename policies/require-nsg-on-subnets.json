@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "displayName": "Require Network Security Group on 3-Tier Subnets",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces NSG attachment on Frontend, Backend, and Database subnets.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          { "field": "type", "equals": "Microsoft.Network/virtualNetworks/subnets" },
+          { "field": "name", "notIn": ["AzureBastionSubnet", "GatewaySubnet", "AzureFirewallSubnet"] },
+          { "field": "Microsoft.Network/virtualNetworks/subnets/networkSecurityGroup.id", "exists": "false" }
+        ]
+      },
+      "then": { "effect": "deny" }
+    }
+  }
+}
